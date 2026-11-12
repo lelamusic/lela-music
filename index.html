@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LELA | Brazilian DJ & Producer | Tech House & Melodic Techno</title>
+<meta name="description" content="Discover LELA, a Brazilian DJ and producer based in Florianópolis. Explore live sets, electronic music, tour dates and booking information.">
+<!-- PREVIEW: remover o noindex só depois da aprovação da artista -->
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LELA | Brazilian DJ & Producer">
+<meta property="og:description" content="Driving grooves. Hypnotic melodies. Live sets, shows and bookings.">
+<meta name="theme-color" content="#09090D">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: one-page editorial, coluna de 1200px, foto real em cada bloco, vermelho só em ação e rótulo */
+:root{
+  color-scheme: dark;
+  --bg:#09090D;
+  --bg-elevated:#171822;
+  --text:#F5F5F7;
+  --text-2:#B8B8C6;
+  --red:#E64B52;
+  --blue:#6574F2;
+  --border:#343541;
+  --display:"Space Grotesk","Helvetica Neue",Arial,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --gutter:clamp(20px,5vw,64px);
+  --section:clamp(72px,11vw,148px);
+  --header-h:68px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 16px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:2px}
+.wrap{width:100%;max-width:1320px;margin-inline:auto;padding-inline:var(--gutter)}
+.skip{position:absolute;left:16px;top:-60px;background:var(--text);color:var(--bg);padding:10px 16px;z-index:100;font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* type */
+.label{font-family:var(--display);font-size:13px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--red)}
+.h2{font-family:var(--display);font-weight:600;font-size:clamp(32px,5.2vw,64px);line-height:1.02;letter-spacing:-.02em;text-transform:uppercase;text-wrap:balance}
+.lede{color:var(--text-2);max-width:54ch;font-size:clamp(16px,1.4vw,18px)}
+.stack{display:flex;flex-direction:column;gap:20px;align-items:flex-start}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;font-family:var(--display);font-weight:600;font-size:14px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .25s,color .25s,border-color .25s,transform .25s}
+.btn-primary{background:var(--red);color:var(--bg)}
+.btn-primary:hover{background:var(--text)}
+.btn-ghost{border-color:var(--text);color:var(--text);background:transparent}
+.btn-ghost:hover{background:var(--text);color:var(--bg)}
+.btn .arr{transition:transform .25s}
+.btn:hover .arr{transform:translate(3px,-3px)}
+
+/* header */
+.header{position:fixed;inset:0 0 auto 0;height:var(--header-h);z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.header.scrolled,.header.open{background:rgba(9,9,13,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom-color:var(--border)}
+.header .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;min-height:44px}
+.brand img{height:30px;width:auto}
+.nav{display:flex;align-items:center;gap:clamp(16px,2.2vw,32px)}
+.nav a.link{font-family:var(--display);font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--text);padding:12px 0;position:relative}
+.nav a.link::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nav a.link:hover::after{transform:scaleX(1)}
+.nav .btn{min-height:44px;padding:0 18px;font-size:12px}
+.lang{display:flex;align-items:center;font-family:var(--display);font-size:13px;letter-spacing:.12em;color:var(--border)}
+.lang button{background:none;border:0;color:var(--text-2);font:inherit;letter-spacing:inherit;min-width:40px;min-height:44px;cursor:pointer}
+.lang button[aria-pressed="true"]{color:var(--text);font-weight:700}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;position:relative}
+.burger span{position:absolute;left:10px;right:10px;height:2px;background:var(--text);transition:transform .3s,top .3s}
+.burger span:first-child{top:17px}.burger span:last-child{top:26px}
+.header.open .burger span:first-child{top:21px;transform:rotate(45deg)}
+.header.open .burger span:last-child{top:21px;transform:rotate(-45deg)}
+.header-right{display:flex;align-items:center;gap:8px}
+@media (max-width:960px){
+  .burger{display:block}
+  .nav{position:fixed;top:var(--header-h);left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:rgba(9,9,13,.97);padding:8px var(--gutter) 28px;border-bottom:1px solid var(--border);display:none}
+  .header.open .nav{display:flex}
+  .nav a.link{padding:16px 0;font-size:16px;border-bottom:1px solid var(--border)}
+  .nav a.link::after{display:none}
+  .nav .btn{margin-top:20px;min-height:52px;font-size:14px}
+}
+
+/* hero */
+.hero{position:relative;min-height:clamp(600px,88vh,900px);display:flex;align-items:flex-end;isolation:isolate}
+.hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%}
+.hero picture{z-index:-2}
+.hero picture img{object-fit:cover;object-position:68% 28%}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(9,9,13,.92) 0%,rgba(9,9,13,.6) 38%,rgba(9,9,13,0) 68%),linear-gradient(0deg,var(--bg) 0%,rgba(9,9,13,0) 34%)}
+.hero .wrap{padding-top:calc(var(--header-h) + 40px);padding-bottom:clamp(48px,7vw,96px)}
+.hero-copy{display:flex;flex-direction:column;gap:22px;align-items:flex-start;max-width:640px;animation:rise .45s ease-out both}
+.hero h1{line-height:0}
+.hero h1 img{width:clamp(220px,34vw,520px);height:auto}
+.headline{font-family:var(--display);font-weight:600;font-size:clamp(26px,3.6vw,46px);line-height:1.05;letter-spacing:-.01em;text-transform:uppercase;text-wrap:balance}
+.hero .support{color:var(--text-2);font-size:clamp(16px,1.5vw,19px)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.genres{font-family:var(--display);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--text-2)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (max-width:720px){
+  .hero{min-height:clamp(700px,96vh,840px)}
+  .hero picture{height:58%;bottom:auto}
+  .hero picture img{object-position:50% 18%}
+  .hero::before{background:linear-gradient(0deg,var(--bg) 42%,rgba(9,9,13,0) 58%),linear-gradient(180deg,rgba(9,9,13,.55) 0%,rgba(9,9,13,0) 14%)}
+  .hero .wrap{padding-bottom:36px}
+  .hero-copy{gap:16px}
+  .cta-row{width:100%}.cta-row .btn{flex:1 1 100%}
+}
+
+section{padding-block:var(--section)}
+.rule{border-top:1px solid var(--border)}
+
+/* session */
+.session-card{position:relative;margin-top:40px;aspect-ratio:16/9;width:100%;display:flex;align-items:center;justify-content:center;isolation:isolate;border:1px solid var(--border);overflow:hidden;background:#000}
+.session-card iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.play{position:relative;width:clamp(72px,9vw,104px);height:clamp(72px,9vw,104px);border-radius:50%;border:0;background:var(--red);color:var(--bg);cursor:pointer;display:grid;place-items:center;transition:transform .3s,background .3s}
+.play:hover{transform:scale(1.06);background:var(--text)}
+.play svg{width:38%;height:38%;margin-left:8%}
+.dur{position:absolute;right:16px;bottom:16px;font-family:var(--display);font-size:13px;letter-spacing:.12em;background:rgba(9,9,13,.8);padding:6px 10px;font-variant-numeric:tabular-nums}
+.shows{display:flex;flex-direction:column;gap:16px}
+.show-card.noimg{grid-template-columns:1fr}
+.session-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .45s}
+.session-card:hover img{transform:scale(1.02)}
+.session-card::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(9,9,13,.35)}
+.session-body{padding-top:24px;display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;justify-content:space-between;width:100%}
+.session-state{font-family:var(--display);font-weight:600;font-size:clamp(20px,2.6vw,32px);text-transform:uppercase;line-height:1.1}
+.session-state small{display:block;font-size:12px;letter-spacing:.2em;color:var(--text-2);font-weight:500;margin-bottom:10px}
+
+/* two column */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:center}
+@media (max-width:860px){.two{grid-template-columns:1fr}}
+
+/* show */
+.show-card{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:var(--bg-elevated);border:1px solid var(--border)}
+.show-card .ph{position:relative;min-height:320px}
+.show-card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+.show-info{padding:clamp(24px,3.5vw,44px);display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.show-date{font-family:var(--display);font-weight:700;font-size:clamp(34px,4.4vw,56px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.show-name{font-family:var(--display);font-weight:600;font-size:clamp(18px,1.8vw,22px);text-transform:uppercase;letter-spacing:.04em}
+.show-meta{color:var(--text-2);font-size:15px;text-transform:uppercase;letter-spacing:.08em}
+.show-note{color:var(--text-2);font-size:13px}
+.show-info .btn{margin-top:10px;padding:10px 20px;font-size:13px;letter-spacing:.1em;text-align:left}
+.two.wide-right{grid-template-columns:2fr 3fr}
+@media (max-width:860px){.two.wide-right{grid-template-columns:1fr}}
+.empty{font-family:var(--display);text-transform:uppercase;letter-spacing:.12em;color:var(--text-2);border:1px dashed var(--border);padding:32px}
+@media (max-width:520px){.show-card{grid-template-columns:1fr}.show-card .ph{min-height:240px}}
+[hidden]{display:none!important}
+
+/* music */
+.links{display:flex;flex-direction:column;border-top:1px solid var(--border);margin-top:12px;width:100%}
+.links a{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 4px;min-height:44px;border-bottom:1px solid var(--border);font-family:var(--display);font-weight:600;font-size:clamp(22px,3vw,34px);text-transform:uppercase;text-decoration:none;transition:color .25s,padding .25s}
+.links a:hover{color:var(--red);padding-left:14px}
+.links a span:last-child{font-size:.7em;transition:transform .25s}
+.links a:hover span:last-child{transform:translate(4px,-4px)}
+.frame{border:1px solid var(--border);overflow:hidden}
+.frame img{width:100%;height:100%;object-fit:cover}
+.ar-45{aspect-ratio:4/5}.ar-32{aspect-ratio:3/2}
+
+/* press */
+.press-grid{display:grid;grid-template-columns:3fr 2fr 3fr;gap:12px;margin-top:48px}
+.press-grid .frame{aspect-ratio:auto;height:clamp(180px,30vw,400px)}
+@media (max-width:640px){.press-grid{grid-template-columns:1fr 1fr}.press-grid .frame:last-child{display:none}}
+.aux{font-family:var(--display);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--text-2)}
+.row{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
+
+/* booking */
+.booking{background:var(--bg-elevated);border-block:1px solid var(--border)}
+.booking .two{align-items:start}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field.full{grid-column:1/-1}
+label{font-family:var(--display);font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--text-2)}
+input,textarea{background:var(--bg);border:1px solid var(--border);color:var(--text);font:inherit;font-size:16px;padding:14px;min-height:52px;border-radius:0;width:100%;transition:border-color .2s}
+textarea{min-height:140px;resize:vertical}
+input:hover,textarea:hover{border-color:var(--text-2)}
+input:focus-visible,textarea:focus-visible{outline:2px solid var(--blue);outline-offset:0;border-color:var(--blue)}
+.field.err input,.field.err textarea{border-color:var(--red)}
+.msg{font-size:13px;color:var(--red);min-height:0}
+.status{grid-column:1/-1;border-left:3px solid var(--blue);padding:12px 16px;background:var(--bg);font-size:15px}
+.status.bad{border-color:var(--red)}
+.mail{font-weight:600;word-break:break-all}
+@media (max-width:560px){form{grid-template-columns:1fr}}
+
+/* privacy + footer */
+.privacy{padding-block:56px}
+.privacy p{color:var(--text-2);font-size:14px;max-width:70ch;margin-top:12px}
+footer{border-top:1px solid var(--border);padding-block:56px 40px}
+.foot{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:40px}
+.foot img{height:40px;width:auto}
+.foot p,.foot a{font-size:14px;color:var(--text-2)}
+.foot .fl{display:flex;flex-direction:column;gap:4px}
+.foot .fl a{font-family:var(--display);letter-spacing:.14em;text-transform:uppercase;font-size:13px;text-decoration:none;color:var(--text);padding:8px 0;min-height:44px;display:inline-flex;align-items:center}
+.foot .fl a:hover{color:var(--red)}
+.copy{margin-top:40px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-2)}
+@media (max-width:720px){.foot{grid-template-columns:1fr}}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<header class="header" id="header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="LELA, home"><img src="/assets/lela-icon-white.png" alt="" width="512" height="445"></a>
+    <div class="header-right">
+      <nav class="nav" id="nav" aria-label="Main">
+        <a class="link" href="#sets" data-i18n="nav.sets">Live Sets</a>
+        <a class="link" href="#shows" data-i18n="nav.shows">Shows</a>
+        <a class="link" href="#music" data-i18n="nav.music">Music</a>
+        <a class="link" href="#about" data-i18n="nav.about">About</a>
+        <a class="link" href="#press" data-i18n="nav.press">Press</a>
+        <a class="btn btn-primary" href="#booking" data-i18n="nav.booking">Bookings</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="pt" aria-pressed="false" aria-label="Português">PT</button>/<button type="button" data-lang="en" aria-pressed="true" aria-label="English">EN</button>
+      </div>
+      <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<!-- 1. HERO -->
+<div class="hero" id="top">
+  <picture>
+    <source media="(max-width:720px)" srcset="/assets/lela-hero-mobile-v1.webp">
+    <img src="/assets/lela-hero-desktop-v1.webp" alt="" width="1920" height="1280" fetchpriority="high" data-i18n-attr="alt:hero.alt">
+  </picture>
+  <div class="wrap">
+    <div class="hero-copy">
+      <p class="label" data-i18n="hero.eyebrow">Brazilian DJ &amp; Producer</p>
+      <h1><img src="/assets/lela-logo-white.png" alt="LELA" width="1400" height="344"></h1>
+      <p class="headline" data-i18n="hero.headline">Driving grooves. Hypnotic melodies.</p>
+      <p class="support" data-i18n="hero.support">Built for the moment. Made for the dancefloor.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#sets" data-track="watch_set_click" data-i18n="hero.cta1">Watch the set</a>
+        <a class="btn btn-ghost" href="#booking" data-i18n="hero.cta2">Book LELA</a>
+      </div>
+      <p class="genres">Tech House / Melodic Techno / Minimal / Bass House</p>
+    </div>
+  </div>
+</div>
+
+<!-- 2. FEATURED SESSION: o iframe do YouTube só carrega depois do clique no play -->
+<section id="sets">
+  <div class="wrap">
+    <div class="stack">
+      <p class="label" data-i18n="set.label">Featured session</p>
+      <h2 class="h2" data-i18n="set.heading">The sound. The energy. The moment.</h2>
+      <p class="lede" data-i18n="set.desc">Step inside LELA's world. A journey through groove-driven rhythms, melodic tension and dancefloor energy.</p>
+    </div>
+    <div class="session-card" id="player">
+      <img src="/assets/lela-session-v1.webp" alt="" width="1600" height="1066" loading="lazy" data-i18n-attr="alt:set.alt">
+      <button class="play" id="play" type="button" aria-label="Play the set" data-i18n-attr="aria-label:set.play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l18 10L4 22z" fill="currentColor"/></svg></button>
+      <span class="dur" data-set-duration></span>
+    </div>
+    <div class="session-body">
+      <p class="session-state"><small data-i18n="set.meta">Live set</small><span data-set-title></span></p>
+      <a class="btn btn-ghost" data-link="set" data-track="watch_set_click" href="#" target="_blank" rel="noopener noreferrer"><span data-i18n="set.cta">Watch on YouTube</span><span class="arr" aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 3. NEXT SHOW -->
+<section id="shows" class="rule">
+  <div class="wrap two wide-right">
+    <div class="stack">
+      <p class="label" data-i18n="show.label">Upcoming shows</p>
+      <h2 class="h2" data-i18n="show.heading">See you on the dancefloor.</h2>
+    </div>
+    <div class="shows">
+      <article class="show-card noimg" data-hide-after="2026-11-21T06:00:00+00:00">
+        <div class="show-info">
+          <p class="show-date"><time datetime="2026-11-20" data-i18n="show2.date">20 NOV 2026</time></p>
+          <h3 class="show-name">The Luxx</h3>
+          <p class="show-meta">Odyssey<br><span data-i18n="show2.city">Cork, Ireland</span></p>
+          <a class="btn btn-primary" data-link="tickets2" data-track="ticket_click" href="#" target="_blank" rel="noopener noreferrer"><span data-i18n="show.cta">Event details &amp; tickets</span><span class="arr" aria-hidden="true">↗</span></a>
+          <p class="show-note" data-i18n="show.note">Tickets are sold on the organiser's official page.</p>
+        </div>
+      </article>
+      <article class="show-card" data-hide-after="2027-01-01T08:00:00-03:00">
+        <div class="ph"><img src="/assets/lela-show-v1.webp" alt="" width="900" height="1600" loading="lazy" data-i18n-attr="alt:show.alt"></div>
+        <div class="show-info">
+          <p class="show-date"><time datetime="2026-12-31" data-i18n="show.date">31 DEC 2026</time></p>
+          <h3 class="show-name">DHUN Tour Réveillon 2027</h3>
+          <p class="show-meta">Clássico da Mole<br><span data-i18n="show.city">Florianópolis, Brazil</span></p>
+          <a class="btn btn-primary" data-link="tickets" data-track="ticket_click" href="#" target="_blank" rel="noopener noreferrer"><span data-i18n="show.cta">Event details &amp; tickets</span><span class="arr" aria-hidden="true">↗</span></a>
+          <p class="show-note" data-i18n="show.note">Tickets are sold on the organiser's official page.</p>
+        </div>
+      </article>
+      <p class="empty" id="show-empty" hidden data-i18n="show.empty">New dates will be announced here.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. MUSIC -->
+<section id="music" class="rule">
+  <div class="wrap two">
+    <div class="stack">
+      <p class="label" data-i18n="music.label">Listen</p>
+      <h2 class="h2" data-i18n="music.heading">Find your frequency.</h2>
+      <p class="lede" data-i18n="music.desc">From tech house grooves to melodic after-hours energy. Discover LELA's sets and sonic world.</p>
+      <div class="links">
+        <a data-link="set" data-track="watch_set_click" href="#" target="_blank" rel="noopener noreferrer"><span data-i18n="music.latest">Latest live set</span><span aria-hidden="true">↗</span></a>
+        <a data-link="youtube" data-track="social_link_click" href="#" target="_blank" rel="noopener noreferrer"><span>YouTube</span><span aria-hidden="true">↗</span></a>
+        <a data-link="soundcloud" data-track="social_link_click" href="#" target="_blank" rel="noopener noreferrer"><span>SoundCloud</span><span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="frame ar-32"><img src="/assets/lela-music-v1.webp" alt="" width="1400" height="933" loading="lazy" data-i18n-attr="alt:music.alt"></div>
+  </div>
+</section>
+
+<!-- 5. ABOUT -->
+<section id="about" class="rule">
+  <div class="wrap two">
+    <div class="frame ar-45"><img src="/assets/lela-about-v1.webp" alt="" width="1000" height="1509" loading="lazy" data-i18n-attr="alt:about.alt"></div>
+    <div class="stack">
+      <p class="label" data-i18n="about.label">About</p>
+      <h2 class="h2">LELA</h2>
+      <p class="lede" data-i18n="about.bio">LELA is a DJ and producer based in Florianópolis, Brazil. Her sound moves between tech house, melodic techno, minimal and bass house, blending driving grooves with hypnotic atmospheres. With a bold visual identity and a performance-first approach, she builds each set around the energy of the room.</p>
+      <!-- Parágrafo internacional: ligar só com OK da artista (chave about.intl no dicionário) -->
+      <p class="lede" id="about-intl" hidden data-i18n="about.intl">In 2026, LELA took her sound beyond Brazil, performing in Spain, Luxembourg and Ireland.</p>
+      <a class="btn btn-ghost" href="#press" data-i18n="about.cta">View press kit</a>
+    </div>
+  </div>
+</section>
+
+<!-- 6. PRESS -->
+<section id="press" class="rule">
+  <div class="wrap">
+    <div class="stack">
+      <p class="label" data-i18n="press.label">For promoters &amp; media</p>
+      <h2 class="h2" data-i18n="press.heading">The LELA press kit.</h2>
+      <p class="lede" data-i18n="press.desc">Artist biography, approved photographs, performance videos and booking details in one place.</p>
+      <div class="row">
+        <a class="btn btn-primary" data-mail="press" data-track="epk_download" href="#" data-i18n="press.cta">Request press kit</a>
+        <span class="mail" data-email></span>
+      </div>
+      <p class="aux" data-i18n="press.aux">Technical rider available on request.</p>
+    </div>
+    <div class="press-grid">
+      <div class="frame"><img src="/assets/lela-press-1-v1.webp" alt="" width="1000" height="667" loading="lazy" data-i18n-attr="alt:press.alt1"></div>
+      <div class="frame"><img src="/assets/lela-press-2-v1.webp" alt="" width="800" height="1200" loading="lazy" data-i18n-attr="alt:press.alt2"></div>
+      <div class="frame"><img src="/assets/lela-press-3-v1.webp" alt="" width="1000" height="667" loading="lazy" data-i18n-attr="alt:press.alt3"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. BOOKING -->
+<section id="booking" class="booking">
+  <div class="wrap two">
+    <div class="stack">
+      <p class="label" data-i18n="book.label">Bookings</p>
+      <h2 class="h2" data-i18n="book.heading">Bring LELA to your dancefloor.</h2>
+      <p class="lede" data-i18n="book.desc">For club shows, festivals, branded events and collaborations, send the details below. The team will reply by email.</p>
+      <p class="lede"><span data-i18n="book.alt">Or email</span> <a class="mail" data-mail="plain" href="#"><span data-email></span></a></p>
+    </div>
+    <form id="booking-form" novalidate>
+      <div class="field"><label for="f-name"><span data-i18n="f.name">Your name</span> *</label><input id="f-name" name="name" autocomplete="name" required maxlength="120"><span class="msg" id="e-name" role="alert"></span></div>
+      <div class="field"><label for="f-email">Email *</label><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="160"><span class="msg" id="e-email" role="alert"></span></div>
+      <div class="field"><label for="f-org" data-i18n="f.org">Promoter / organisation</label><input id="f-org" name="org" autocomplete="organization" maxlength="160"></div>
+      <div class="field"><label for="f-city"><span data-i18n="f.city">Event city &amp; country</span> *</label><input id="f-city" name="city" required maxlength="160"><span class="msg" id="e-city" role="alert"></span></div>
+      <div class="field"><label for="f-date" data-i18n="f.date">Event date</label><input id="f-date" name="date" type="date"></div>
+      <div class="field"><label for="f-budget" data-i18n="f.budget">Budget range (optional)</label><input id="f-budget" name="budget" maxlength="80"></div>
+      <div class="field full"><label for="f-details"><span data-i18n="f.details">Event / project details</span> *</label><textarea id="f-details" name="details" required maxlength="3000"></textarea><span class="msg" id="e-details" role="alert"></span></div>
+      <div class="field full"><button class="btn btn-primary" type="submit" data-i18n="f.send">Send enquiry</button></div>
+      <p class="status" id="form-status" role="status" hidden></p>
+    </form>
+  </div>
+</section>
+
+<section class="privacy" id="privacy">
+  <div class="wrap">
+    <p class="label" data-i18n="priv.label">Privacy</p>
+    <p data-i18n="priv.text">This site does not use analytics or advertising cookies. The booking form does not store your details on this site: your enquiry is sent as an email from your own email app to LELA's booking address, and is used only to reply to you. The video player loads from YouTube only after you press play. Fonts are served by Google Fonts.</p>
+  </div>
+</section>
+</main>
+
+<!-- 8. FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="stack">
+        <img src="/assets/lela-logo-white.png" alt="LELA" width="1400" height="344" loading="lazy">
+        <p><span data-i18n="foot.role">DJ &amp; Producer</span><br><span data-i18n="foot.place">Florianópolis, Brazil</span></p>
+        <p><span data-i18n="foot.book">Bookings:</span> <a class="mail" data-mail="plain" href="#"><span data-email></span></a></p>
+      </div>
+      <div class="fl">
+        <a data-link="instagram" data-track="social_link_click" href="#" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+        <a data-link="tiktok" data-track="social_link_click" href="#" target="_blank" rel="noopener noreferrer">TikTok ↗</a>
+        <a data-link="youtube" data-track="social_link_click" href="#" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+        <a data-link="soundcloud" data-track="social_link_click" href="#" target="_blank" rel="noopener noreferrer">SoundCloud ↗</a>
+      </div>
+      <div class="fl">
+        <a href="#booking" data-i18n="nav.booking">Bookings</a>
+        <a href="#privacy" data-i18n="priv.label">Privacy</a>
+      </div>
+    </div>
+    <p class="copy">© 2026 LELA</p>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"Person","@id":"#lela","name":"LELA","jobTitle":"DJ and producer","homeLocation":{"@type":"Place","name":"Florianópolis, Brazil"},
+  "sameAs":["https://www.instagram.com/thisis.lela/","https://www.tiktok.com/@l.e.l.a.music","https://www.youtube.com/@musiclela","https://soundcloud.com/thisislela"]},
+ {"@type":"MusicEvent","name":"The Luxx","startDate":"2026-11-20T22:30:00+00:00","eventStatus":"https://schema.org/EventScheduled",
+  "location":{"@type":"Place","name":"Odyssey","address":{"@type":"PostalAddress","addressLocality":"Cork","addressCountry":"IE"}},
+  "performer":{"@id":"#lela"},"url":"https://www.eventbrite.ie/e/the-luxx-tickets-2004525887891"},
+ {"@type":"MusicEvent","name":"DHUN TOUR RÉVEILLON 2027","startDate":"2026-12-31T21:00:00-03:00","eventStatus":"https://schema.org/EventScheduled",
+  "location":{"@type":"Place","name":"Clássico da Mole","address":{"@type":"PostalAddress","addressLocality":"Florianópolis","addressRegion":"SC","addressCountry":"BR"}},
+  "performer":{"@id":"#lela"},"url":"https://www.pensanoevento.com.br/eventos/110565/dhun-tour-reveillon-2027"}
+]}
+</script>
+
+<script>
+/* ===== CONTEÚDO EDITÁVEL: links, show e formulário ficam aqui, sem mexer no layout ===== */
+var SITE = {
+  bookingEmail: "bookings.lelaa@gmail.com",
+  bookingEndpoint: "",            // URL do endpoint de envio (ex.: /api/booking). Vazio = abre o app de email do visitante.
+  showInternationalParagraph: false, // true só com confirmação da artista
+  links: {
+    instagram: "https://www.instagram.com/thisis.lela/",
+    tiktok: "https://www.tiktok.com/@l.e.l.a.music",
+    youtube: "https://www.youtube.com/@musiclela",
+    soundcloud: "https://soundcloud.com/thisislela",
+    set: "https://www.youtube.com/watch?v=qE0WUS80n08",
+    tickets: "https://www.pensanoevento.com.br/eventos/110565/dhun-tour-reveillon-2027",
+    tickets2: "https://www.eventbrite.ie/e/the-luxx-tickets-2004525887891"
+  },
+  // set em destaque: trocar id, título e duração quando sair um novo
+  set: { youtubeId: "qE0WUS80n08", title: "Lela @ Sunset at Arpoador, Luxembourg '26", duration: "1:52:13" }
+  // shows: cada card tem data-hide-after no HTML e some sozinho depois da data
+};
+
+var I18N = {
+  en: {
+    "title": "LELA | Brazilian DJ & Producer | Tech House & Melodic Techno",
+    "desc": "Discover LELA, a Brazilian DJ and producer based in Florianópolis. Explore live sets, electronic music, tour dates and booking information.",
+    "skip": "Skip to content",
+    "nav.sets": "Live Sets", "nav.shows": "Shows", "nav.music": "Music", "nav.about": "About", "nav.press": "Press", "nav.booking": "Bookings",
+    "hero.eyebrow": "Brazilian DJ & Producer",
+    "hero.headline": "Driving grooves. Hypnotic melodies.",
+    "hero.support": "Built for the moment. Made for the dancefloor.",
+    "hero.cta1": "Watch the set", "hero.cta2": "Book LELA",
+    "hero.alt": "LELA wearing headphones, backlit in red light and smoke",
+    "set.label": "Featured session", "set.heading": "The sound. The energy. The moment.",
+    "set.desc": "Step inside LELA's world. A journey through groove-driven rhythms, melodic tension and dancefloor energy.",
+    "set.meta": "Live set", "set.play": "Play the set", "set.cta": "Watch on YouTube",
+    "set.alt": "LELA's hands on a DJ controller lit in red and blue",
+    "show.label": "Upcoming shows", "show2.date": "20 NOV 2026", "show2.city": "Cork, Ireland", "show.heading": "See you on the dancefloor.",
+    "show.date": "31 DEC 2026", "show.city": "Florianópolis, Brazil",
+    "show.cta": "Event details & tickets", "show.note": "Tickets are sold on the organiser's official page.",
+    "show.empty": "New dates will be announced here.",
+    "show.alt": "LELA with her arms raised behind the decks at an open-air night show",
+    "music.label": "Listen", "music.latest": "Latest live set", "music.heading": "Find your frequency.",
+    "music.desc": "From tech house grooves to melodic after-hours energy. Discover LELA's sets and sonic world.",
+    "music.alt": "A hand with silver rings on a DJ player in low light",
+    "about.label": "About",
+    "about.bio": "LELA is a DJ and producer based in Florianópolis, Brazil. Her sound moves between tech house, melodic techno, minimal and bass house, blending driving grooves with hypnotic atmospheres. With a bold visual identity and a performance-first approach, she builds each set around the energy of the room.",
+    "about.intl": "In 2026, LELA took her sound beyond Brazil, performing in Spain, Luxembourg and Ireland.",
+    "about.cta": "View press kit",
+    "about.alt": "Profile portrait of LELA in white sunglasses under blue and red light",
+    "press.label": "For promoters & media", "press.heading": "The LELA press kit.",
+    "press.desc": "Artist biography, approved photographs, performance videos and booking details in one place.",
+    "press.cta": "Request press kit", "press.aux": "Technical rider available on request.",
+    "press.alt1": "LELA in sunglasses and a camouflage jacket under red and blue light",
+    "press.alt2": "Portrait of LELA in a dark studio with warm red light",
+    "press.alt3": "LELA at night on a bridge lit in green",
+    "book.label": "Bookings", "book.heading": "Bring LELA to your dancefloor.",
+    "book.desc": "For club shows, festivals, branded events and collaborations, send the details below. The team will reply by email.",
+    "book.alt": "Or email",
+    "f.name": "Your name", "f.org": "Promoter / organisation", "f.city": "Event city & country", "f.date": "Event date",
+    "f.budget": "Budget range (optional)", "f.details": "Event / project details", "f.send": "Send enquiry",
+    "f.required": "Please fill in this field.", "f.bademail": "Please enter a valid email address.",
+    "f.sending": "Sending…",
+    "f.success": "Thank you. Your enquiry has been received.",
+    "f.failure": "We couldn't send your message. Please email",
+    "f.mailto": "Your email app should open with the enquiry ready to send. If it doesn't, write to",
+    "f.subject": "Booking enquiry",
+    "press.subject": "Press Kit Request",
+    "priv.label": "Privacy",
+    "priv.text": "This site does not use analytics or advertising cookies. The booking form does not store your details on this site: your enquiry is sent as an email from your own email app to LELA's booking address, and is used only to reply to you. The video player loads from YouTube only after you press play. Fonts are served by Google Fonts.",
+    "foot.role": "DJ & Producer", "foot.place": "Florianópolis, Brazil", "foot.book": "Bookings:"
+  },
+  pt: {
+    "title": "LELA | DJ e Produtora Brasileira | Tech House & Melodic Techno",
+    "desc": "Conheça LELA, DJ e produtora baseada em Florianópolis. Assista aos sets, descubra sua música, acompanhe próximos shows e entre em contato para contratações.",
+    "skip": "Pular para o conteúdo",
+    "nav.sets": "Sets", "nav.shows": "Shows", "nav.music": "Música", "nav.about": "Sobre", "nav.press": "Imprensa", "nav.booking": "Contratar",
+    "hero.eyebrow": "DJ & Produtora Brasileira",
+    "hero.headline": "Grooves intensos. Melodias hipnóticas.",
+    "hero.support": "A energia certa para cada momento da pista.",
+    "hero.cta1": "Assistir ao set", "hero.cta2": "Contratar LELA",
+    "hero.alt": "LELA de fones, em contraluz vermelha com fumaça",
+    "set.label": "Set em destaque", "set.heading": "O som. A energia. O momento.",
+    "set.desc": "Entre no universo da LELA. Uma jornada por ritmos marcantes, tensão melódica e energia de pista.",
+    "set.meta": "Set ao vivo", "set.play": "Tocar o set", "set.cta": "Assistir no YouTube",
+    "set.alt": "Mãos da LELA em uma controladora de DJ iluminada em vermelho e azul",
+    "show.label": "Próximas apresentações", "show2.date": "20 NOV 2026", "show2.city": "Cork, Irlanda", "show.heading": "Nos vemos na pista.",
+    "show.date": "31 DEZ 2026", "show.city": "Florianópolis, SC",
+    "show.cta": "Ingressos e informações", "show.note": "Ingressos vendidos na página oficial do evento.",
+    "show.empty": "Novas datas serão anunciadas aqui.",
+    "show.alt": "LELA de braços erguidos atrás dos decks em um show noturno ao ar livre",
+    "music.label": "Ouvir", "music.latest": "Último set ao vivo", "music.heading": "Encontre sua frequência.",
+    "music.desc": "Do groove do tech house à atmosfera melódica do after-hours. Explore os sets e o universo sonoro da LELA.",
+    "music.alt": "Mão com anéis prateados sobre um player de DJ em luz baixa",
+    "about.label": "Sobre",
+    "about.bio": "LELA é DJ e produtora baseada em Florianópolis, Brasil. Seu som transita entre tech house, melodic techno, minimal e bass house, combinando grooves marcantes com atmosferas hipnóticas. Com identidade visual forte e uma abordagem centrada na performance, ela constrói cada set a partir da energia da pista.",
+    "about.intl": "Em 2026, LELA levou seu som além do Brasil, com apresentações na Espanha, em Luxemburgo e na Irlanda.",
+    "about.cta": "Ver material de imprensa",
+    "about.alt": "Retrato de perfil da LELA de óculos brancos sob luz azul e vermelha",
+    "press.label": "Para produtores e imprensa", "press.heading": "Material profissional da LELA.",
+    "press.desc": "Biografia, fotos oficiais, vídeos de apresentações e contato comercial em um único lugar.",
+    "press.cta": "Solicitar material", "press.aux": "Rider técnico disponível sob solicitação.",
+    "press.alt1": "LELA de óculos escuros e jaqueta camuflada sob luz vermelha e azul",
+    "press.alt2": "Retrato da LELA em estúdio escuro com luz vermelha quente",
+    "press.alt3": "LELA à noite em uma ponte iluminada em verde",
+    "book.label": "Contratações", "book.heading": "Leve a LELA para a sua pista.",
+    "book.desc": "Para clubes, festivais, eventos de marcas e colaborações, envie as informações abaixo. A equipe responderá por email.",
+    "book.alt": "Ou envie email para",
+    "f.name": "Seu nome", "f.org": "Produtora / organização", "f.city": "Cidade e país do evento", "f.date": "Data do evento",
+    "f.budget": "Faixa de orçamento (opcional)", "f.details": "Detalhes do evento / projeto", "f.send": "Enviar solicitação",
+    "f.required": "Preencha este campo.", "f.bademail": "Informe um email válido.",
+    "f.sending": "Enviando…",
+    "f.success": "Obrigado. Recebemos sua mensagem.",
+    "f.failure": "Não foi possível enviar. Escreva para",
+    "f.mailto": "Seu app de email deve abrir com a solicitação pronta para enviar. Se não abrir, escreva para",
+    "f.subject": "Solicitação de booking",
+    "press.subject": "Press Kit Request",
+    "priv.label": "Privacidade",
+    "priv.text": "Este site não usa cookies de analytics nem de publicidade. O formulário de contratação não guarda seus dados neste site: a solicitação é enviada como email a partir do seu próprio app de email para o endereço de bookings da LELA e é usada apenas para responder a você. O player de vídeo só carrega do YouTube depois que você aperta o play. As fontes são servidas pelo Google Fonts.",
+    "foot.role": "DJ & Produtora", "foot.place": "Florianópolis, Brasil", "foot.book": "Contratações:"
+  }
+};
+
+(function(){
+  var lang = "en";
+  var $ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+  function t(k){ return (I18N[lang] && I18N[lang][k]) || I18N.en[k] || ""; }
+
+  function applyLang(l){
+    lang = I18N[l] ? l : "en";
+    document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
+    document.title = t("title");
+    var d = document.querySelector('meta[name="description"]'); if (d) d.setAttribute("content", t("desc"));
+    $("[data-i18n]").forEach(function(el){ el.textContent = t(el.getAttribute("data-i18n")); });
+    $("[data-i18n-attr]").forEach(function(el){
+      el.getAttribute("data-i18n-attr").split(",").forEach(function(p){ var a = p.split(":"); el.setAttribute(a[0], t(a[1])); });
+    });
+    $(".lang button").forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang)); });
+    $('[data-mail="press"]').forEach(function(a){ a.href = "mailto:" + SITE.bookingEmail + "?subject=" + encodeURIComponent(t("press.subject")); });
+    try { localStorage.setItem("lela-lang", lang); } catch(e){}
+  }
+
+  // links e email vêm da config
+  $("[data-link]").forEach(function(a){ var u = SITE.links[a.getAttribute("data-link")]; if (u) a.href = u; else a.hidden = true; });  // sem link = sem botão
+  $("[data-set-title]").forEach(function(e){ e.textContent = SITE.set.title; });
+  $("[data-set-duration]").forEach(function(e){ e.textContent = SITE.set.duration; });
+  document.getElementById("play").addEventListener("click", function(){
+    var f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + SITE.set.youtubeId + "?autoplay=1&rel=0";
+    f.title = SITE.set.title; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true;
+    f.referrerPolicy = "strict-origin-when-cross-origin";
+    var card = document.getElementById("player"); card.textContent = ""; card.appendChild(f);
+  });
+  $("[data-email]").forEach(function(s){ s.textContent = SITE.bookingEmail; });
+  $('[data-mail="plain"]').forEach(function(a){ a.href = "mailto:" + SITE.bookingEmail; });
+  if (SITE.showInternationalParagraph) document.getElementById("about-intl").hidden = false;
+
+  // show: sai da lista sozinho depois da data
+  var cards = $("[data-hide-after]"), left = 0;
+  cards.forEach(function(c){ if (Date.now() > new Date(c.getAttribute("data-hide-after")).getTime()) c.hidden = true; else left++; });
+  if (!left) document.getElementById("show-empty").hidden = false;
+
+  // idioma: escolha salva > idioma do navegador > EN
+  var saved = null; try { saved = localStorage.getItem("lela-lang"); } catch(e){}
+  applyLang(saved || ((navigator.language || "").toLowerCase().indexOf("pt") === 0 ? "pt" : "en"));
+  $(".lang button").forEach(function(b){ b.addEventListener("click", function(){ applyLang(b.getAttribute("data-lang")); track("language_switch", {destination: b.getAttribute("data-lang")}); }); });
+
+  // header
+  var header = document.getElementById("header"), burger = document.getElementById("burger");
+  function onScroll(){ header.classList.toggle("scrolled", window.scrollY > 24); }
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+  function setMenu(open){ header.classList.toggle("open", open); burger.setAttribute("aria-expanded", String(open)); }
+  burger.addEventListener("click", function(){ setMenu(!header.classList.contains("open")); });
+  $("#nav a").forEach(function(a){ a.addEventListener("click", function(){ setMenu(false); }); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") setMenu(false); });
+
+  // analytics: ponto único. Ligar aqui o GA4/Plausible depois da decisão de consentimento. Nunca enviar nome, email ou mensagem.
+  function track(name, params){ if (window.dataLayer) window.dataLayer.push(Object.assign({event:name}, params||{})); }
+  $("[data-track]").forEach(function(a){ a.addEventListener("click", function(){ track(a.getAttribute("data-track"), {destination: a.getAttribute("data-link") || ""}); }); });
+
+  // formulário
+  var form = document.getElementById("booking-form"), status = document.getElementById("form-status"), started = false;
+  form.addEventListener("input", function(){ if (!started){ started = true; track("booking_form_start"); } });
+  function setErr(id, msg){ var f = document.getElementById("f-"+id), m = document.getElementById("e-"+id); f.parentNode.classList.toggle("err", !!msg); m.textContent = msg || ""; f.setAttribute("aria-invalid", msg ? "true" : "false"); }
+  function showStatus(text, bad, withMail){
+    status.hidden = false; status.classList.toggle("bad", !!bad); status.textContent = text + (withMail ? " " : "");
+    if (withMail){ var b = document.createElement("span"); b.className = "mail"; b.textContent = SITE.bookingEmail + "."; status.appendChild(b); }
+  }
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var v = {}; ["name","email","org","city","date","budget","details"].forEach(function(k){ v[k] = (form.elements[k].value || "").trim(); });
+    var first = null;
+    ["name","email","city","details"].forEach(function(k){
+      var msg = !v[k] ? t("f.required") : (k === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email) ? t("f.bademail") : "");
+      setErr(k, msg); if (msg && !first) first = k;
+    });
+    if (first){ document.getElementById("f-"+first).focus(); return; }
+
+    if (SITE.bookingEndpoint){
+      var btn = form.querySelector('button[type="submit"]'); btn.disabled = true; showStatus(t("f.sending"));
+      fetch(SITE.bookingEndpoint, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(Object.assign({lang:lang}, v))})
+        .then(function(r){ if (!r.ok) throw new Error(); showStatus(t("f.success")); form.reset(); track("booking_submit_success"); })
+        .catch(function(){ showStatus(t("f.failure"), true, true); })   // os dados digitados ficam no formulário
+        .then(function(){ btn.disabled = false; });
+      return;
+    }
+    // sem endpoint: abre o email do visitante já preenchido (nada é dado como "enviado")
+    var L = function(k){ return t(k).replace(/\s*\(.*\)$/, ""); };
+    var lines = [L("f.name")+": "+v.name, "Email: "+v.email];
+    if (v.org) lines.push(L("f.org")+": "+v.org);
+    lines.push(L("f.city")+": "+v.city);
+    if (v.date) lines.push(L("f.date")+": "+v.date);
+    if (v.budget) lines.push(L("f.budget")+": "+v.budget);
+    lines.push("", v.details);
+    var body = lines.join("\n");
+    showStatus(t("f.mailto"), false, true);
+    window.location.href = "mailto:" + SITE.bookingEmail + "?subject=" + encodeURIComponent(t("f.subject") + " | " + v.city) + "&body=" + encodeURIComponent(body);
+  });
+})();
+</script>
+</body>
+</html>

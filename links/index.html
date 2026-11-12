@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LELA | Links</title>
+<meta name="description" content="LELA, Brazilian DJ and producer. Live set, upcoming shows and bookings.">
+<!-- PREVIEW: remover o noindex só depois da aprovação da artista -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#09090D">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: coluna única de 480px, foto no topo, botões em lista. Mesmos tokens do site. */
+:root{
+  color-scheme: dark;
+  --bg:#09090D; --bg-elevated:#171822; --text:#F5F5F7; --text-2:#B8B8C6; --red:#E64B52; --blue:#6574F2; --border:#343541;
+  --display:"Space Grotesk","Helvetica Neue",Arial,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,p,ul{margin:0;padding:0}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+[hidden]{display:none!important}
+.page{position:relative;max-width:480px;margin-inline:auto;min-height:100vh;display:flex;flex-direction:column;isolation:isolate}
+.cover{position:absolute;inset:0 0 auto 0;height:470px;z-index:-1}
+.cover img{width:100%;height:100%;object-fit:cover;object-position:50% 16%}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 4%,rgba(9,9,13,.3) 55%,rgba(9,9,13,.5) 100%)}
+.top{display:flex;justify-content:flex-end;padding:8px 12px 0}
+.lang{display:flex;align-items:center;font-family:var(--display);font-size:13px;letter-spacing:.12em;color:var(--text-2)}
+.lang button{background:none;border:0;color:var(--text-2);font:inherit;letter-spacing:inherit;min-width:44px;min-height:44px;cursor:pointer}
+.lang button[aria-pressed="true"]{color:var(--text);font-weight:700}
+.head{padding:272px 20px 0;display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}
+.head h1{line-height:0}
+.head h1 img{width:200px;height:auto}
+.eyebrow{font-family:var(--display);font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--red)}
+.genres{font-family:var(--display);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--text-2)}
+.list{list-style:none;display:flex;flex-direction:column;gap:12px;padding:28px 20px 0}
+.item{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:64px;padding:12px 18px;background:var(--bg-elevated);border:1px solid var(--border);text-decoration:none;transition:border-color .25s,background .25s,transform .25s}
+.item:hover{border-color:var(--text);transform:translateY(-1px)}
+.item.primary{background:var(--red);border-color:var(--red);color:var(--bg)}
+.item.primary:hover{background:var(--text);border-color:var(--text)}
+.item .t{font-family:var(--display);font-weight:600;font-size:15px;letter-spacing:.08em;text-transform:uppercase;line-height:1.25}
+.item .s{display:block;font-family:var(--body);font-weight:400;font-size:13px;letter-spacing:0;text-transform:none;color:var(--text-2);margin-top:2px}
+.item.primary .s{color:rgba(9,9,13,.75)}
+.item .d{font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.06em;line-height:1.1;text-align:center;min-width:44px;font-variant-numeric:tabular-nums;color:var(--red)}
+.item .d b{display:block;font-size:22px;color:var(--text)}
+.item .l{display:flex;align-items:center;gap:14px}
+.item .arr{font-size:16px;flex:none}
+.foot{margin-top:auto;padding:32px 20px 28px;display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center}
+.social{display:flex;gap:4px}
+.social a{font-family:var(--display);font-size:13px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;min-height:44px;padding:0 12px;display:inline-flex;align-items:center}
+.social a:hover{color:var(--red)}
+.mail{font-size:14px;color:var(--text-2)}
+.copy{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-2)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="cover"><img src="/assets/lela-hero-mobile-v1.webp" alt="" width="900" height="1350" fetchpriority="high"></div>
+  <div class="top">
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="pt" aria-pressed="false" aria-label="Português">PT</button>/<button type="button" data-lang="en" aria-pressed="true" aria-label="English">EN</button>
+    </div>
+  </div>
+  <header class="head">
+    <p class="eyebrow" data-i18n="eyebrow">Brazilian DJ &amp; Producer</p>
+    <h1><img src="/assets/lela-logo-white.png" alt="LELA" width="1400" height="344"></h1>
+    <p class="genres">Tech House / Melodic Techno / Minimal / Bass House</p>
+  </header>
+
+  <ul class="list">
+    <li><a class="item primary" data-link="set" href="#" target="_blank" rel="noopener noreferrer">
+      <span class="t"><span data-i18n="set">Watch the live set</span><span class="s">Sunset at Arpoador, Luxembourg '26</span></span><span class="arr" aria-hidden="true">▶</span></a></li>
+    <li data-hide-after="2026-11-21T06:00:00+00:00"><a class="item" data-link="tickets2" href="#" target="_blank" rel="noopener noreferrer">
+      <span class="l"><span class="d"><b>20</b>NOV</span><span class="t">The Luxx<span class="s" data-i18n="cork">Odyssey, Cork, Ireland · Tickets</span></span></span><span class="arr" aria-hidden="true">↗</span></a></li>
+    <li data-hide-after="2027-01-01T08:00:00-03:00"><a class="item" data-link="tickets" href="#" target="_blank" rel="noopener noreferrer">
+      <span class="l"><span class="d"><b>31</b><span data-i18n="dec">DEC</span></span><span class="t">DHUN Tour Réveillon 2027<span class="s" data-i18n="floripa">Clássico da Mole, Florianópolis · Tickets</span></span></span><span class="arr" aria-hidden="true">↗</span></a></li>
+    <li><a class="item" data-link="youtube" href="#" target="_blank" rel="noopener noreferrer"><span class="t">YouTube</span><span class="arr" aria-hidden="true">↗</span></a></li>
+    <li><a class="item" data-link="soundcloud" href="#" target="_blank" rel="noopener noreferrer"><span class="t">SoundCloud</span><span class="arr" aria-hidden="true">↗</span></a></li>
+    <li><a class="item" href="/#booking"><span class="t" data-i18n="book">Book LELA</span><span class="arr" aria-hidden="true">→</span></a></li>
+    <li><a class="item" href="/"><span class="t" data-i18n="site">Official website</span><span class="arr" aria-hidden="true">→</span></a></li>
+  </ul>
+
+  <footer class="foot">
+    <nav class="social" aria-label="Social">
+      <a data-link="instagram" href="#" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a data-link="tiktok" href="#" target="_blank" rel="noopener noreferrer">TikTok</a>
+    </nav>
+    <p class="mail"><span data-i18n="bookings">Bookings:</span> <a data-mail href="#"><span data-email></span></a></p>
+    <p class="copy">© 2026 LELA</p>
+  </footer>
+</main>
+
+<script>
+/* ===== CONTEÚDO EDITÁVEL (manter igual ao do index.html da raiz) ===== */
+var SITE = {
+  bookingEmail: "bookings.lelaa@gmail.com",
+  links: {
+    instagram: "https://www.instagram.com/thisis.lela/",
+    tiktok: "https://www.tiktok.com/@l.e.l.a.music",
+    youtube: "https://www.youtube.com/@musiclela",
+    soundcloud: "https://soundcloud.com/thisislela",
+    set: "https://www.youtube.com/watch?v=qE0WUS80n08",
+    tickets: "https://www.pensanoevento.com.br/eventos/110565/dhun-tour-reveillon-2027?cupom=BIODHUN",
+    tickets2: "https://www.eventbrite.ie/e/the-luxx-tickets-2004525887891"
+  }
+};
+var I18N = {
+  en: {title:"LELA | Links", eyebrow:"Brazilian DJ & Producer", set:"Watch the live set", cork:"Odyssey, Cork, Ireland · Tickets", dec:"DEC", floripa:"Clássico da Mole, Florianópolis · Tickets", book:"Book LELA", site:"Official website", bookings:"Bookings:"},
+  pt: {title:"LELA | Links", eyebrow:"DJ & Produtora Brasileira", set:"Assistir ao set ao vivo", cork:"Odyssey, Cork, Irlanda · Ingressos", dec:"DEZ", floripa:"Clássico da Mole, Florianópolis · Ingressos", book:"Contratar LELA", site:"Site oficial", bookings:"Contratações:"}
+};
+(function(){
+  var $ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  function applyLang(l){
+    var d = I18N[l] || I18N.en; l = I18N[l] ? l : "en";
+    document.documentElement.lang = l === "pt" ? "pt-BR" : "en";
+    $("[data-i18n]").forEach(function(e){ e.textContent = d[e.getAttribute("data-i18n")]; });
+    $(".lang button").forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === l)); });
+    try { localStorage.setItem("lela-lang", l); } catch(e){}
+  }
+  $("[data-link]").forEach(function(a){
+    var u = SITE.links[a.getAttribute("data-link")];
+    if (u) a.href = u; else (a.parentNode.tagName === "LI" ? a.parentNode : a).hidden = true;
+  });
+  $("[data-email]").forEach(function(s){ s.textContent = SITE.bookingEmail; });
+  $("[data-mail]").forEach(function(a){ a.href = "mailto:" + SITE.bookingEmail; });
+  $("[data-hide-after]").forEach(function(li){ if (Date.now() > new Date(li.getAttribute("data-hide-after")).getTime()) li.hidden = true; });
+  var saved = null; try { saved = localStorage.getItem("lela-lang"); } catch(e){}
+  applyLang(saved || ((navigator.language || "").toLowerCase().indexOf("pt") === 0 ? "pt" : "en"));
+  $(".lang button").forEach(function(b){ b.addEventListener("click", function(){ applyLang(b.getAttribute("data-lang")); }); });
+})();
+</script>
+</body>
+</html>
