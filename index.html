@@ -339,7 +339,7 @@ footer{border-top:1px solid var(--border);padding-block:56px 40px}
     <div class="stack">
       <p class="label" data-i18n="about.label">About</p>
       <h2 class="h2">LELA</h2>
-      <p class="lede" data-i18n="about.bio">LELA is a DJ and producer based in Florianópolis, Brazil. Her sound moves between tech house, melodic techno, minimal and bass house, blending driving grooves with hypnotic atmospheres. With a bold visual identity and a performance-first approach, she builds each set around the energy of the room.</p>
+      <p class="lede" data-i18n="about.bio" data-i18n-html>LELA is a Brazilian DJ and producer based in Florianópolis, transforming music into energy and connection.<br><br>With <strong>Melodic Techno</strong> at the heart of her artistic direction, her sets weave together <strong>Bass House and Brazilian Songs</strong>, blending hypnotic atmospheres and driving low end with the unmistakable character of Brazilian music.<br><br>Known for her commanding stage presence and instinctive feel for the dancefloor, LELA creates experiences that go beyond the music. In 2026, she took her sound abroad, performing in Spain, Luxembourg and Ireland and bringing her distinct identity and energy to new audiences.</p>
       <!-- Parágrafo internacional: ligar só com OK da artista (chave about.intl no dicionário) -->
       <p class="lede" id="about-intl" hidden data-i18n="about.intl">In 2026, LELA took her sound beyond Brazil, performing in Spain, Luxembourg and Ireland.</p>
       <a class="btn btn-ghost" href="#press" data-i18n="about.cta">View press kit</a>
@@ -493,7 +493,7 @@ var I18N = {
     "music.desc": "From tech house grooves to melodic after-hours energy. Discover LELA's sets and sonic world.",
     "music.alt": "A hand with silver rings on a DJ player in low light",
     "about.label": "About",
-    "about.bio": "LELA is a DJ and producer based in Florianópolis, Brazil. Her sound moves between tech house, melodic techno, minimal and bass house, blending driving grooves with hypnotic atmospheres. With a bold visual identity and a performance-first approach, she builds each set around the energy of the room.",
+    "about.bio": "LELA is a Brazilian DJ and producer based in Florianópolis, transforming music into energy and connection.<br><br>With <strong>Melodic Techno</strong> at the heart of her artistic direction, her sets weave together <strong>Bass House and Brazilian Songs</strong>, blending hypnotic atmospheres and driving low end with the unmistakable character of Brazilian music.<br><br>Known for her commanding stage presence and instinctive feel for the dancefloor, LELA creates experiences that go beyond the music. In 2026, she took her sound abroad, performing in Spain, Luxembourg and Ireland and bringing her distinct identity and energy to new audiences.",
     "about.intl": "In 2026, LELA took her sound beyond Brazil, performing in Spain, Luxembourg and Ireland.",
     "about.cta": "View press kit",
     "about.alt": "Profile portrait of LELA in white sunglasses under blue and red light",
@@ -543,7 +543,7 @@ var I18N = {
     "music.desc": "Do groove do tech house à atmosfera melódica do after-hours. Explore os sets e o universo sonoro da LELA.",
     "music.alt": "Mão com anéis prateados sobre um player de DJ em luz baixa",
     "about.label": "Sobre",
-    "about.bio": "LELA é DJ e produtora baseada em Florianópolis, Brasil. Seu som transita entre tech house, melodic techno, minimal e bass house, combinando grooves marcantes com atmosferas hipnóticas. Com identidade visual forte e uma abordagem centrada na performance, ela constrói cada set a partir da energia da pista.",
+    "about.bio": "LELA é DJ e produtora brasileira, baseada em Florianópolis, que transforma música em energia e conexão.<br><br>Com o <strong>Melodic Techno</strong> como principal direção artística, seus sets transitam entre <strong>Bass House e Brazilian Songs</strong>, combinando atmosferas hipnóticas, graves intensos e a autenticidade da música brasileira.<br><br>Com uma presença de palco marcante e uma leitura única da pista, LELA cria experiências que vão além do som. Em 2026, expandiu sua trajetória internacional com apresentações na Espanha, em Luxemburgo e na Irlanda, levando sua identidade e energia a novos públicos.",
     "about.intl": "Em 2026, LELA levou seu som além do Brasil, com apresentações na Espanha, em Luxemburgo e na Irlanda.",
     "about.cta": "Ver material de imprensa",
     "about.alt": "Retrato de perfil da LELA de óculos brancos sob luz azul e vermelha",
@@ -581,7 +581,7 @@ var I18N = {
     document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
     document.title = t("title");
     var d = document.querySelector('meta[name="description"]'); if (d) d.setAttribute("content", t("desc"));
-    $("[data-i18n]").forEach(function(el){ el.textContent = t(el.getAttribute("data-i18n")); });
+    $("[data-i18n]").forEach(function(el){ var key = el.getAttribute("data-i18n"); if (el.hasAttribute("data-i18n-html")) el.innerHTML = t(key); else el.textContent = t(key); });
     $("[data-i18n-attr]").forEach(function(el){
       el.getAttribute("data-i18n-attr").split(",").forEach(function(p){ var a = p.split(":"); el.setAttribute(a[0], t(a[1])); });
     });
