@@ -452,7 +452,7 @@ var I18N = {
     "nav.sets": "Live Sets", "nav.shows": "Shows", "nav.music": "Music", "nav.about": "About", "nav.press": "Press", "nav.booking": "Bookings",
     "hero.eyebrow": "Brazilian DJ & Producer",
     "hero.headline": "Driving grooves. Hypnotic melodies.",
-    "hero.support": "Built for the moment. Made for the dancefloor.",
+    "hero.support": "IT'S MORE THAN MUSIC. IT'S ENERGY.",
     "hero.cta1": "Watch the set", "hero.cta2": "Book LELA",
     "hero.alt": "LELA wearing headphones, backlit in red light and smoke",
     "set.label": "Featured session", "set.heading": "The sound. The energy. The moment.",
@@ -501,7 +501,7 @@ var I18N = {
     "nav.sets": "Sets", "nav.shows": "Shows", "nav.music": "Música", "nav.about": "Sobre", "nav.press": "Imprensa", "nav.booking": "Contratar",
     "hero.eyebrow": "DJ & Produtora Brasileira",
     "hero.headline": "Grooves intensos. Melodias hipnóticas.",
-    "hero.support": "A energia certa para cada momento da pista.",
+    "hero.support": "IT'S MORE THAN MUSIC. IT'S ENERGY.",
     "hero.cta1": "Assistir ao set", "hero.cta2": "Contratar LELA",
     "hero.alt": "LELA de fones, em contraluz vermelha com fumaça",
     "set.label": "Set em destaque", "set.heading": "O som. A energia. O momento.",
@@ -586,7 +586,7 @@ var I18N = {
 
   // idioma: escolha salva > idioma do navegador > EN
   var saved = null; try { saved = localStorage.getItem("lela-lang"); } catch(e){}
-  applyLang(saved || ((navigator.language || "").toLowerCase().indexOf("pt") === 0 ? "pt" : "en"));
+  applyLang(saved || "en");
   $(".lang button").forEach(function(b){ b.addEventListener("click", function(){ applyLang(b.getAttribute("data-lang")); track("language_switch", {destination: b.getAttribute("data-lang")}); }); });
 
   // header
